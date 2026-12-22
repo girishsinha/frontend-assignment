@@ -47,6 +47,15 @@ function section(key, list, today, names) {
 
 const load = (path) => fetch(path).then((r) => r.json());
 
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme
+    ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch { }
+});
+
 async function main() {
   const [{ today, items }, { people, clients }] = await Promise.all([
     load("data/work-items.json"),

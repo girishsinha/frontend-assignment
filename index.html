@@ -11,6 +11,10 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Runs before the page paints, so a saved theme doesn't flash.
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch { }
+  </script>
 </head>
 
 <body>
@@ -34,6 +38,7 @@
 
   <main class="main">
     <header class="page-head">
+      <button class="theme" id="theme" type="button">Switch theme</button>
       <h1>All work</h1>
       <p class="subtitle" id="subtitle"></p>
     </header>

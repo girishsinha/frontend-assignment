@@ -1,15 +1,13 @@
 :root {
-  --page: #f4f1e6;
-  --sidebar: #ebe7d9;
-  --rule: #ddd8c8;
-  --ink: #23211c;
-  --ink-soft: #57534a;
-  --muted: #8f8a7d;
-  --faint: #b3ae9f;
-  --accent: #b8742f;
-  --todo: #8a8578;
-  --done: #5f7a4c;
-  --overdue: #c0392b;
+  color-scheme: light dark;
+  --page: light-dark(#f4f1e6, #191815);
+  --sidebar: light-dark(#ebe7d9, #22201c);
+  --rule: light-dark(#ddd8c8, #39362f);
+  --ink: light-dark(#23211c, #ece8dc);
+  --ink-soft: light-dark(#57534a, #b9b3a4);
+  --muted: light-dark(#6e695e, #9a9486);
+  --accent: light-dark(#8a541c, #e0a460);
+  --overdue: light-dark(#b23224, #ff8a7a);
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -268,4 +266,22 @@ h2,
   .more {
     padding-left: 0;
   }
+}
+
+/* Theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+.theme {
+  float: right;
+  font: inherit;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
 }
