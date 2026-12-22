@@ -1,11 +1,12 @@
 // // Renders the "All work" page from data/work-items.json.
 // // This is the starting point of the assignment: change anything you like.
 
-
-import { groupItems, isLate, daysLate } from "./logic.js";
+import { groupItems, filterItems, TESTS, isLate, daysLate } from "./logic.js";
 
 const STATUS = { todo: "To do", in_progress: "In progress", client_review: "Client review", blocked: "Blocked", done: "Done" };
 const GROUPS = { attention: "Late or blocked", today: "Due today", client: "Also with client", later: "Coming up", done: "Done" };
+
+const TILES = { attention: "late or blocked", today: "due today", client: "with client" };
 
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const shortDate = (iso) =>
@@ -55,10 +56,56 @@ async function main() {
 
   document.getElementById("subtitle").textContent =
     `${shortDate(today)}, ${items.length} jobs across ${clients.length} clients`;
-  document.getElementById("client-links").innerHTML = clients
+  const $ = (id) => document.getElementById(id);
+  const fill = (id, pairs) => $(id).insertAdjacentHTML("beforeend",
+    pairs.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join(""));
+  fill("client", clients.map((c) => [c.name, c.name]));
+  fill("owner", people.map((p) => [p.initials, p.name]));
+  fill("type", [...new Set(items.map((i) => i.type))].sort().map((t) => [t, t]));
+
+  let view = ""; // which tile is selected
+
+  function render() {
+    const shown = filterItems(items, {
+      client: $("client").value, owner: $("owner").value, type: $("type").value, q: $("q").value,
+    });
+    $("tiles").innerHTML = Object.keys(TESTS).map((k) =>
+      `<button class="tile" data-view="${k}" aria-pressed="${view === k}">
+        <strong>${shown.filter((i) => TESTS[k](i, today)).length}</strong> ${TILES[k]}
+      </button>`).join("");
+
+    const list = view ? shown.filter((i) => TESTS[view](i, today)) : shown;
+    const groups = groupItems(list, today);
+    let html;
+    if (view) {
+      const flat = Object.values(groups).flat().sort((x, y) => x.due.localeCompare(y.due));
+      html = flat.map((i) => row(i, today, names)).join("");
+    } else {
+      html = Object.entries(groups).map(([k, l]) => section(k, l, today, names)).join("");
+    }
+    $("groups").innerHTML = html || "<p>No jobs match these filters.</p>";
+  }
+
+  $("tiles").addEventListener("click", (e) => {
+    const tile = e.target.closest(".tile");
+    if (!tile) return;
+    view = view === tile.dataset.view ? "" : tile.dataset.view;
+    render();
+    $("tiles").querySelector(`[data-view="${tile.dataset.view}"]`).focus();
+  });
+  ["client", "owner", "type", "q"].forEach((id) => $(id).addEventListener("input", render));
+
+  $("client-links").innerHTML = clients
     .map((c) => `<a class="nav-link" href="#">${esc(c.name)}</a>`).join("");
-  document.getElementById("groups").innerHTML = Object.entries(groupItems(items, today))
-    .map(([key, list]) => section(key, list, today, names)).join("");
+  $("client-links").addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (!link) return;
+    e.preventDefault();
+    $("client").value = link.textContent;
+    render();
+  });
+
+  render();
 }
 
 main();
