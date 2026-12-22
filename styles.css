@@ -198,3 +198,74 @@ h2,
   border: 1px solid var(--rule);
   border-radius: 6px;
 }
+
+/* Phone */
+@media (max-width: 700px) {
+  body {
+    display: block;
+  }
+  .sidebar {
+    width: auto;
+    padding: 12px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand {
+    border: 0;
+    margin: 0 0 4px;
+    padding: 0;
+  }
+  .sidebar nav {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-label,
+  #client-links {
+    display: none;
+  } /* the client filter replaces these */
+  .nav-link {
+    padding: 8px 0;
+  }
+  .main {
+    padding: 20px 16px 40px;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  .tiles {
+    gap: 8px;
+  }
+  .tile {
+    padding: 10px;
+  }
+  .filters > * {
+    flex: 1 1 40%;
+    min-width: 0;
+  }
+  .filters select,
+  .filters input {
+    font-size: 16px;
+  } /* stops iOS zooming in */
+  .job summary {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "title title" "due status" "owners owners";
+    gap: 4px 12px;
+  }
+  .job summary > :nth-child(1) {
+    grid-area: due;
+  }
+  .job summary > :nth-child(2) {
+    grid-area: title;
+  }
+  .job summary > :nth-child(3) {
+    grid-area: status;
+  }
+  .job summary > :nth-child(4) {
+    grid-area: owners;
+  }
+  .more {
+    padding-left: 0;
+  }
+}
